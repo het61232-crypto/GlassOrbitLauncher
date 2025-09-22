@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/primary_background"
+    android:fitsSystemWindows="true">
+
+    <!-- Header -->
+    <androidx.cardview.widget.CardView
+        style="@style/GlassmorphicCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/closeButton"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_close"
+                android:tint="@color/text_primary"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="4dp"
+                android:layout_marginEnd="16dp" />
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_calculator"
+                android:tint="@color/neon_blue"
+                android:layout_marginEnd="12dp" />
+
+            <TextView
+                style="@style/HeadingText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/calculator" />
+
+            <Button
+                android:id="@+id/historyButton"
+                style="@style/GlassmorphicButton"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="History"
+                android:textSize="12sp"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/scientificToggle"
+                style="@style/GlassmorphicButton"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:text="Scientific"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Display -->
+    <androidx.cardview.widget.CardView
+        style="@style/GlassmorphicCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:id="@+id/historyText"
+                style="@style/CaptionText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textAlignment="textEnd"
+                android:minHeight="20dp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/displayText"
+                style="@style/DisplayText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textAlignment="textEnd"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary" />
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Scientific Panel (Initially Hidden) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/scientificPanel"
+        style="@style/GlassmorphicCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp"
+        android:visibility="gone">
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="5"
+            android:padding="16dp">
+
+            <Button android:id="@+id/btnSin" style="@style/CalculatorButton" android:text="sin" />
+            <Button android:id="@+id/btnCos" style="@style/CalculatorButton" android:text="cos" />
+            <Button android:id="@+id/btnTan" style="@style/CalculatorButton" android:text="tan" />
+            <Button android:id="@+id/btnLog" style="@style/CalculatorButton" android:text="log" />
+            <Button android:id="@+id/btnLn" style="@style/CalculatorButton" android:text="ln" />
+
+            <Button android:id="@+id/btnSqrt" style="@style/CalculatorButton" android:text="√" />
+            <Button android:id="@+id/btnPower" style="@style/CalculatorButton" android:text="x^y" />
+            <Button android:id="@+id/btnFactorial" style="@style/CalculatorButton" android:text="x!" />
+            <Button android:id="@+id/btnPi" style="@style/CalculatorButton" android:text="π" />
+            <Button android:id="@+id/btnE" style="@style/CalculatorButton" android:text="e" />
+
+        </GridLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Main Keypad -->
+    <androidx.cardview.widget.CardView
+        style="@style/GlassmorphicCard"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp">
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:columnCount="4"
+            android:padding="16dp">
+
+            <!-- Row 1 -->
+            <Button android:id="@+id/btnClear" style="@style/CalculatorFunctionButton" android:text="C" />
+            <Button android:id="@+id/btnPlusMinus" style="@style/CalculatorFunctionButton" android:text="±" />
+            <Button android:id="@+id/btnPercent" style="@style/CalculatorFunctionButton" android:text="%" />
+            <Button android:id="@+id/btnDivide" style="@style/CalculatorOperatorButton" android:text="÷" />
+
+            <!-- Row 2 -->
+            <Button android:id="@+id/btn7" style="@style/CalculatorNumberButton" android:text="7" />
+            <Button android:id="@+id/btn8" style="@style/CalculatorNumberButton" android:text="8" />
+            <Button android:id="@+id/btn9" style="@style/CalculatorNumberButton" android:text="9" />
+            <Button android:id="@+id/btnMultiply" style="@style/CalculatorOperatorButton" android:text="×" />
+
+            <!-- Row 3 -->
+            <Button android:id="@+id/btn4" style="@style/CalculatorNumberButton" android:text="4" />
+            <Button android:id="@+id/btn5" style="@style/CalculatorNumberButton" android:text="5" />
+            <Button android:id="@+id/btn6" style="@style/CalculatorNumberButton" android:text="6" />
+            <Button android:id="@+id/btnSubtract" style="@style/CalculatorOperatorButton" android:text="−" />
+
+            <!-- Row 4 -->
+            <Button android:id="@+id/btn1" style="@style/CalculatorNumberButton" android:text="1" />
+            <Button android:id="@+id/btn2" style="@style/CalculatorNumberButton" android:text="2" />
+            <Button android:id="@+id/btn3" style="@style/CalculatorNumberButton" android:text="3" />
+            <Button android:id="@+id/btnAdd" style="@style/CalculatorOperatorButton" android:text="+" />
+
+            <!-- Row 5 -->
+            <Button android:id="@+id/btn0" style="@style/CalculatorNumberButton" 
+                android:layout_columnSpan="2" android:text="0" />
+            <Button android:id="@+id/btnDecimal" style="@style/CalculatorNumberButton" android:text="." />
+            <Button android:id="@+id/btnEquals" style="@style/CalculatorEqualsButton" android:text="=" />
+
+            <!-- Delete button (overlaid) -->
+            <Button android:id="@+id/btnDelete" style="@style/CalculatorFunctionButton" 
+                android:text="⌫" android:visibility="gone" />
+
+        </GridLayout>
+
+    </androidx.cardview.widget.CardView>
+
+</LinearLayout>

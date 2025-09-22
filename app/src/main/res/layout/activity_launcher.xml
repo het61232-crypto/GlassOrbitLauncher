@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/primary_background"
+    android:fitsSystemWindows="true"
+    tools:context=".launcher.LauncherActivity">
+
+    <!-- Main Home Screen Content -->
+    <LinearLayout
+        android:id="@+id/homeScreenContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Status Bar Spacer -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="0.1" />
+
+        <!-- Time and Date Card -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/timeCard"
+            style="@style/GlassmorphicCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="20dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/timeIcon"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_clock"
+                    android:tint="@color/neon_blue"
+                    android:layout_marginEnd="16dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/timeText"
+                        style="@style/TimeText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="11:40"
+                        tools:text="11:40" />
+
+                    <TextView
+                        android:id="@+id/dateText"
+                        style="@style/DateText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Monday, September 22"
+                        tools:text="Monday, September 22" />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/batteryIcon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_battery"
+                    android:tint="@color/neon_green" />
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Quick Settings Card -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/quickSettingsCard"
+            style="@style/GlassmorphicCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/HeadingText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/quick_settings"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- First row of toggles -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+
+                    <Button
+                        android:id="@+id/wifiToggle"
+                        style="@style/QuickSettingsToggle"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:drawableTop="@drawable/ic_wifi"
+                        android:drawableTint="@color/neon_blue"
+                        android:text="@string/wifi" />
+
+                    <Button
+                        android:id="@+id/mobileDataToggle"
+                        style="@style/QuickSettingsToggle"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:drawableTop="@drawable/ic_mobile_data"
+                        android:drawableTint="@color/neon_blue"
+                        android:text="@string/mobile_data" />
+
+                </LinearLayout>
+
+                <!-- Second row of toggles -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+
+                    <Button
+                        android:id="@+id/bluetoothToggle"
+                        style="@style/QuickSettingsToggle"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        android:drawableTop="@drawable/ic_bluetooth"
+                        android:drawableTint="@color/neon_blue"
+                        android:text="@string/bluetooth" />
+
+                    <Button
+                        android:id="@+id/autoRotateToggle"
+                        style="@style/QuickSettingsToggle"
+                        android:layout_weight="1"
+                        android:layout_marginStart="2dp"
+                        android:layout_marginEnd="2dp"
+                        android:drawableTop="@drawable/ic_auto_rotate"
+                        android:drawableTint="@color/neon_blue"
+                        android:text="@string/auto_rotate" />
+
+                    <Button
+                        android:id="@+id/flashlightToggle"
+                        style="@style/QuickSettingsToggle"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:drawableTop="@drawable/ic_flashlight"
+                        android:drawableTint="@color/neon_blue"
+                        android:text="@string/flashlight" />
+
+                </LinearLayout>
+
+                <!-- Third row of toggles -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="16dp">
+
+                    <Button
+                        android:id="@+id/silentToggle"
+                        style="@style/QuickSettingsToggle"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="4dp"
+                        android:drawableTop="@drawable/ic_volume_off"
+                        android:drawableTint="@color/neon_blue"
+                        android:text="@string/silent" />
+
+                    <Button
+                        android:id="@+id/airplaneToggle"
+                        style="@style/QuickSettingsToggle"
+                        android:layout_weight="1"
+                        android:layout_marginStart="2dp"
+                        android:layout_marginEnd="2dp"
+                        android:drawableTop="@drawable/ic_airplane"
+                        android:drawableTint="@color/neon_blue"
+                        android:text="@string/airplane" />
+
+                    <Button
+                        android:id="@+id/darkThemeToggle"
+                        style="@style/QuickSettingsToggle"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:drawableTop="@drawable/ic_dark_mode"
+                        android:drawableTint="@color/neon_purple"
+                        android:text="@string/dark_theme" />
+
+                </LinearLayout>
+
+                <!-- Brightness Slider -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_brightness"
+                        android:tint="@color/neon_orange"
+                        android:layout_marginEnd="12dp" />
+
+                    <SeekBar
+                        android:id="@+id/brightnessSlider"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:max="100"
+                        android:progress="75"
+                        android:progressTint="@color/neon_blue"
+                        android:thumbTint="@color/neon_blue"
+                        android:layout_marginEnd="12dp" />
+
+                    <TextView
+                        android:id="@+id/brightnessText"
+                        style="@style/BodyText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="75%"
+                        android:minWidth="40dp"
+                        android:gravity="center" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Spacer -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Swipe Up Indicator -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/swipeUpCard"
+            style="@style/GlassmorphicCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_keyboard_arrow_up"
+                    android:tint="@color/neon_blue"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    style="@style/BodyText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/swipe_up_for_apps" />
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Quick Access Apps -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/browserQuickAccess"
+                style="@style/GlassmorphicButton"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:drawableTop="@drawable/ic_browser"
+                android:drawableTint="@color/neon_blue"
+                android:text="@string/private_browser"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/ocrQuickAccess"
+                style="@style/GlassmorphicButton"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:drawableTop="@drawable/ic_ocr"
+                android:drawableTint="@color/neon_purple"
+                android:text="@string/ocr_scanner"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/settingsQuickAccess"
+                style="@style/GlassmorphicButton"
+                android:layout_width="0dp"
+                android:layout_height="60dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:drawableTop="@drawable/ic_settings"
+                android:drawableTint="@color/neon_green"
+                android:text="@string/settings"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- App Drawer Bottom Sheet -->
+    <include
+        android:id="@+id/appDrawerBottomSheet"
+        layout="@layout/app_drawer_bottom_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

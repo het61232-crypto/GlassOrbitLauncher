@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/primary_background"
+    android:fitsSystemWindows="true">
+
+    <!-- Header -->
+    <androidx.cardview.widget.CardView
+        style="@style/GlassmorphicCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/closeButton"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_close"
+                android:tint="@color/text_primary"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="4dp"
+                android:layout_marginEnd="16dp" />
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_phone"
+                android:tint="@color/neon_green"
+                android:layout_marginEnd="12dp" />
+
+            <TextView
+                style="@style/HeadingText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/phone" />
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Number Input -->
+    <androidx.cardview.widget.CardView
+        style="@style/GlassmorphicCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:gravity="center_vertical">
+
+            <EditText
+                android:id="@+id/numberInput"
+                style="@style/BodyText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:hint="Enter phone number"
+                android:textColorHint="@color/text_tertiary"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:inputType="phone"
+                android:textAlignment="center" />
+
+            <ImageView
+                android:id="@+id/deleteButton"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_backspace"
+                android:tint="@color/text_secondary"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="4dp"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Tabs -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:id="@+id/tabRecent"
+            style="@style/SubheadingText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Recent"
+            android:textAlignment="center"
+            android:padding="12dp"
+            android:textColor="@color/neon_blue"
+            android:background="?attr/selectableItemBackground" />
+
+        <TextView
+            android:id="@+id/tabContacts"
+            style="@style/SubheadingText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Contacts"
+            android:textAlignment="center"
+            android:padding="12dp"
+            android:textColor="@color/text_secondary"
+            android:background="?attr/selectableItemBackground" />
+
+        <TextView
+            android:id="@+id/tabKeypad"
+            style="@style/SubheadingText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Keypad"
+            android:textAlignment="center"
+            android:padding="12dp"
+            android:textColor="@color/text_secondary"
+            android:background="?attr/selectableItemBackground" />
+
+    </LinearLayout>
+
+    <!-- Content Container -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginHorizontal="16dp">
+
+        <!-- Recent Calls -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/recentCallsContainer"
+            style="@style/GlassmorphicCard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recentCallsRecycler"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="8dp" />
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Contacts -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/contactsContainer"
+            style="@style/GlassmorphicCard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/contactsRecycler"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="8dp" />
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Keypad -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/keypadContainer"
+            style="@style/GlassmorphicCard"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:columnCount="3"
+                android:padding="24dp"
+                android:layout_gravity="center">
+
+                <!-- Row 1 -->
+                <Button android:id="@+id/btn1" style="@style/DialerButton" android:text="1" />
+                <Button android:id="@+id/btn2" style="@style/DialerButton" android:text="2\nABC" />
+                <Button android:id="@+id/btn3" style="@style/DialerButton" android:text="3\nDEF" />
+
+                <!-- Row 2 -->
+                <Button android:id="@+id/btn4" style="@style/DialerButton" android:text="4\nGHI" />
+                <Button android:id="@+id/btn5" style="@style/DialerButton" android:text="5\nJKL" />
+                <Button android:id="@+id/btn6" style="@style/DialerButton" android:text="6\nMNO" />
+
+                <!-- Row 3 -->
+                <Button android:id="@+id/btn7" style="@style/DialerButton" android:text="7\nPQRS" />
+                <Button android:id="@+id/btn8" style="@style/DialerButton" android:text="8\nTUV" />
+                <Button android:id="@+id/btn9" style="@style/DialerButton" android:text="9\nWXYZ" />
+
+                <!-- Row 4 -->
+                <Button android:id="@+id/btnStar" style="@style/DialerButton" android:text="*" />
+                <Button android:id="@+id/btn0" style="@style/DialerButton" android:text="0\n+" />
+                <Button android:id="@+id/btnHash" style="@style/DialerButton" android:text="#" />
+
+            </GridLayout>
+
+        </androidx.cardview.widget.CardView>
+
+    </FrameLayout>
+
+    <!-- Call Button -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_margin="16dp"
+        android:gravity="center">
+
+        <ImageView
+            android:id="@+id/callButton"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:src="@drawable/ic_call"
+            android:tint="@color/white"
+            android:background="@drawable/call_button_background"
+            android:padding="18dp"
+            android:alpha="0.5" />
+
+    </LinearLayout>
+
+</LinearLayout>
